@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Актуализация версий сервисов</title>
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Актуализация версий сервисов</h1>
+      <p>Откройте Jira в этом же браузере, войдите и оставьте вкладку открытой.</p>
+      <a id="jira-link" target="_blank" rel="noopener" href="https://jira.mos.social">Открыть Jira</a>
+    </header>
+    <form id="sync-form">
+      <fieldset id="fields">
+        <div class="grid">
+          <label>ФИО <input name="name" placeholder="Иванов Иван Иванович" required></label>
+          <label>Роль в реестре
+            <select name="role" required>
+              <option value="developer">Ответственный разработчик</option>
+              <option value="analyst">Аналитик, который вёл задачу</option>
+            </select>
+          </label>
+          <label>Сервис <span>необязательно</span><input name="service" placeholder="cardio"></label>
+          <label>Предполагаемая версия <span>необязательно</span><input name="version" placeholder="1.0.27"></label>
+        </div>
+        <details>
+          <summary>Таблица и настройки Jira</summary>
+          <div class="grid settings">
+            <label class="wide">Ссылка на таблицу <input name="spreadsheet" type="url" required aria-describedby="sheet-help"><small id="sheet-help">Для файла XLSX сохраните копию в формате Google Таблиц и вставьте ссылку на неё.</small></label>
+            <label>Лист <input name="sheet" required value="Services"></label>
+            <label>Jira
+              <select name="jira">
+                <option value="https://jira.mos.social">jira.mos.social</option>
+                <option value="http://jira.oblteh:8080">jira.oblteh</option>
+              </select>
+            </label>
+            <label>Проекты Jira <input name="projects" value="KISEMIAS2019" required aria-describedby="project-help"><small id="project-help">Ключи проектов через запятую</small></label>
+          </div>
+        </details>
+        <div class="actions">
+          <button type="submit" value="preview" class="secondary">Проверить без записи</button>
+          <button type="submit" value="apply">Актуализировать</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="results" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Результаты</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Сервис</th><th scope="col">Было</th><th scope="col">Найденная версия</th><th scope="col">Задача</th><th scope="col">Результат</th></tr></thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="jira-mentions" class="jira-report" hidden aria-labelledby="jira-mentions-title">
+      <h2 id="jira-mentions-title">Задачи с упоминанием сервисов</h2>
+      <p id="jira-mentions-summary"></p>
+      <div id="jira-mentions-scroll" class="table-scroll jira-log-scroll" hidden>
+        <table>
+          <thead><tr><th scope="col">Задача</th><th scope="col">Статус</th><th scope="col">Сервис</th><th scope="col">Версия в комментарии</th></tr></thead>
+          <tbody id="jira-mentions-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="jira-log" class="jira-report" hidden aria-labelledby="jira-log-title">
+      <h2 id="jira-log-title">Журнал проверки Jira</h2>
+      <p id="jira-log-empty">Задачи Jira пока не проверялись.</p>
+      <div id="jira-log-scroll" class="table-scroll jira-log-scroll" hidden>
+        <table>
+          <thead><tr><th scope="col">Задача</th><th scope="col">Статус</th><th scope="col">Этап</th><th scope="col">Результат проверки</th></tr></thead>
+          <tbody id="jira-log-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

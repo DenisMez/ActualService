@@ -1,0 +1,47 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #16272e;
+  background: #edf4f5;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+main { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+header { margin-bottom: 24px; }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.03em; }
+h2 { font-size: 21px; margin: 0 0 12px; }
+p { margin: 8px 0; }
+a { color: #005967; text-underline-offset: .15em; }
+form, section { background: white; border: 1px solid #d5e2e4; border-radius: 14px; padding: 24px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
+.wide { grid-column: 1 / -1; }
+label { font-size: 14px; font-weight: 650; }
+label span, small { color: #51666b; font-size: 12px; font-weight: 450; }
+label span { margin-left: 4px; }
+input, select, button { font: inherit; }
+input, select { display: block; width: 100%; margin-top: 5px; padding: 9px 10px; min-height: 42px; border: 1px solid #82999e; border-radius: 7px; color: inherit; background: white; }
+input::placeholder { color: #5a6c72; }
+small { display: block; padding-top: 3px; }
+details { border-top: 1px solid #d5e2e4; margin-top: 23px; padding-top: 13px; }
+summary { cursor: pointer; color: #005967; font-weight: 650; font-size: 14px; width: fit-content; }
+.settings { padding-top: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+button { cursor: pointer; border: 1px solid #005967; background: #005967; color: white; border-radius: 8px; padding: 8px 16px; font-weight: 650; }
+button.secondary { background: white; color: #005967; }
+button:disabled { cursor: wait; opacity: .65; }
+:focus-visible { outline: 3px solid #00778a; outline-offset: 3px; }
+#status { margin: 15px 0; }
+#status[data-error] { color: #a12121; }
+.table-scroll { overflow: auto; }
+.jira-report { margin-top: 16px; }
+.jira-log-scroll { max-height: 380px; }
+.jira-log-scroll th { position: sticky; top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td, th { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #d5e2e4; }
+th { background: #edf4f5; }
+td:nth-child(2), td:nth-child(3), td:nth-child(4) { white-space: nowrap; }
+@media (max-width: 620px) {
+  main { padding: 26px 15px; }
+  form, section { padding: 15px; }
+  .grid { grid-template-columns: 1fr; }
+}
