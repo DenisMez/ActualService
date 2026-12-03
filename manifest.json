@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Актуализация версий сервисов",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmesUuQi2j3787urX0vOEvvM3czkJAMd7T7ZklTb3Vp2LN+6uJCuoLAUO7ZXDuT5WQOcbyxGsHZpm5ZiVuBQcvdfTdheWSl1z1GJh4Mrz8rPvusR53GgliyqnU0j7k4giiTq3mDsJyvvpxNgA7xKVOyGy29E+e4tD1g8Kg4BAgp2ez3+0+eUmKD5IzdgD2SiEou5ZMaV3KlPbS6oewJSKN45tVqer5plFHoSwOS2Fho3U3Qwi3xCxEAAnA23es/m69bwvlDC7AWBNY7q4sDH2D/1/WPcRQe4Lrq8tvifMaHoZaFVVCaMiHv9jETM6y0cy+ngRUjZ5KRpiNdHkD+qbOQIDAQAB",
   "permissions": [

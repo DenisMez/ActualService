@@ -23,6 +23,18 @@ test('selects role and exact service, with either name order and optional patron
   assert.deepEqual(selectRows(sheet, { ...developer, service: 'CARDIO' }).rows.map(row => row.service), ['cardio']);
 });
 
+test('reads the new Services layout with the employee heading and the version in column C', () => {
+  const registry = [[], [
+    'Сервис', 'Ответственный разработчик', 'Актуальная версия сервиса принятая в Релиз',
+    'Релиз', 'Задача с актуальной версией', 'Сотрудник который вел задачу'
+  ], ['cardio', 'Иванов Иван', '1.2.9', '', '', 'Петрова Анна']];
+  const selected = selectRows(registry, { name: 'Петрова Анна', role: 'analyst' });
+  assert.deepEqual(selected.columns, { service: 0, developer: 1, analyst: 5, version: 2 });
+  assert.deepEqual(selected.rows.map(({ service, owner, current, row }) => [service, owner, current, row]),
+    [['cardio', 'Петрова Анна', '1.2.9', 3]]);
+  assert.equal(selectRows(registry, developer).rows[0].service, 'cardio');
+});
+
 test('uses the highest released version and excludes other services and unreleased tasks', () => {
   assert.equal(compareVersions('1.2.10', '1.2.9'), 1);
   const issues = [
